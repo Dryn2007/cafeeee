@@ -72,8 +72,7 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
             @foreach($products as $product)
                 @php
-                    $isAvailable = $product->is_available && $product->hasEnoughStock();
-                    $maxQty = $product->getMaxQuantityAvailable();
+                    $isAvailable = $product->is_available && $product->stock > 0;
                 @endphp
                 <div x-show="isVisible('{{ addslashes($product->name) }}', '{{ $product->category_id ?? '' }}')"
                     x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95"
@@ -107,10 +106,10 @@
                                     HABIS 😢
                                 </div>
                             </div>
-                        @elseif($maxQty > 0 && $maxQty <= 5)
+                        @elseif($product->stock > 0 && $product->stock <= 5)
                             {{-- Low Stock Warning --}}
                             <div class="absolute bottom-2 left-2 bg-amber-500 text-white px-2 py-1 rounded-full text-xs font-bold">
-                                Sisa {{ $maxQty }} lagi!
+                                Sisa {{ $product->stock }} lagi!
                             </div>
                         @endif
                     </div>
@@ -124,7 +123,7 @@
 
                         {{-- Add Button --}}
                         @if($isAvailable)
-                            <button x-data="{ maxStock: {{ $maxQty }} }" @click="
+                            <button x-data="{ maxStock: {{ $product->stock }} }" @click="
                                                 let item = cart.find(i => i.id === {{ $product->id }});
                                                 let currentQty = item ? item.qty : 0;
 

@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Expense;
-use App\Models\Ingredient;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -12,7 +11,7 @@ class ExpenseController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Expense::with(['ingredient', 'user'])->orderBy('expense_date', 'desc');
+        $query = Expense::with('user')->orderBy('expense_date', 'desc');
 
         // Filter by category
         if ($request->category) {
@@ -35,19 +34,17 @@ class ExpenseController extends Controller
 
         $expenses = $query->paginate(20);
         $categories = Expense::categories();
-        $ingredients = Ingredient::orderBy('name')->get();
 
         // Summary
         $totalExpenses = $query->sum('amount');
 
-        return view('admin.expenses.index', compact('expenses', 'categories', 'ingredients', 'totalExpenses'));
+        return view('admin.expenses.index', compact('expenses', 'categories', 'totalExpenses'));
     }
 
     public function create()
     {
         $categories = Expense::categories();
-        $ingredients = Ingredient::orderBy('name')->get();
-        return view('admin.expenses.create', compact('categories', 'ingredients'));
+        return view('admin.expenses.create', compact('categories'));
     }
 
     public function store(Request $request)
@@ -57,33 +54,17 @@ class ExpenseController extends Controller
             'description' => 'required|string|max:255',
             'amount' => 'required|numeric|min:0',
             'expense_date' => 'required|date',
-            'ingredient_id' => 'nullable|exists:ingredients,id',
-            'quantity' => 'nullable|numeric|min:0',
-            'unit' => 'nullable|string|max:50',
-            'supplier' => 'nullable|string|max:255',
             'notes' => 'nullable|string',
         ]);
 
-        $expense = Expense::create([
+        Expense::create([
             'category' => $request->category,
             'description' => $request->description,
             'amount' => $request->amount,
             'expense_date' => $request->expense_date,
-            'ingredient_id' => $request->ingredient_id,
-            'quantity' => $request->quantity,
-            'unit' => $request->unit,
-            'supplier' => $request->supplier,
             'notes' => $request->notes,
             'user_id' => Auth::id(),
         ]);
-
-        // Jika pembelian bahan baku, tambahkan ke stok
-        if ($request->category === Expense::CATEGORY_INGREDIENT && $request->ingredient_id && $request->quantity) {
-            $ingredient = Ingredient::find($request->ingredient_id);
-            if ($ingredient) {
-                $ingredient->increment('stock', $request->quantity);
-            }
-        }
 
         return redirect()->route('admin.expenses.index')
             ->with('success', 'Pengeluaran berhasil dicatat! 💰');
@@ -92,8 +73,7 @@ class ExpenseController extends Controller
     public function edit(Expense $expense)
     {
         $categories = Expense::categories();
-        $ingredients = Ingredient::orderBy('name')->get();
-        return view('admin.expenses.edit', compact('expense', 'categories', 'ingredients'));
+        return view('admin.expenses.edit', compact('expense', 'categories'));
     }
 
     public function update(Request $request, Expense $expense)
@@ -103,10 +83,6 @@ class ExpenseController extends Controller
             'description' => 'required|string|max:255',
             'amount' => 'required|numeric|min:0',
             'expense_date' => 'required|date',
-            'ingredient_id' => 'nullable|exists:ingredients,id',
-            'quantity' => 'nullable|numeric|min:0',
-            'unit' => 'nullable|string|max:50',
-            'supplier' => 'nullable|string|max:255',
             'notes' => 'nullable|string',
         ]);
 
@@ -115,10 +91,6 @@ class ExpenseController extends Controller
             'description' => $request->description,
             'amount' => $request->amount,
             'expense_date' => $request->expense_date,
-            'ingredient_id' => $request->ingredient_id,
-            'quantity' => $request->quantity,
-            'unit' => $request->unit,
-            'supplier' => $request->supplier,
             'notes' => $request->notes,
         ]);
 

@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Order;
-use App\Models\Ingredient;
 use Carbon\Carbon;
 
 class AdminController extends Controller
@@ -28,8 +27,8 @@ class AdminController extends Controller
         $yearOrders = Order::whereYear('created_at', now()->year)->count();
         $yearOmset = Order::whereYear('created_at', now()->year)->sum('total_price');
 
-        // Stok menipis
-        $lowStockIngredients = Ingredient::where('stock', '<', 1000)->get();
+        // Stok menipis (produk dengan stok rendah)
+        $lowStockProducts = \App\Models\Product::where('stock', '<', 10)->get();
 
         // ====== HISTORY PESANAN ======
         // Ambil semua pesanan terbaru (untuk history)
@@ -55,7 +54,7 @@ class AdminController extends Controller
             'monthOmset',
             'yearOrders',
             'yearOmset',
-            'lowStockIngredients',
+            'lowStockProducts',
             'orders',
             'chartData'
         ));

@@ -14,7 +14,7 @@ class OrderController extends Controller
 {
     public function index()
     {
-        $products = Product::with(['category', 'ingredients'])->where('is_available', true)->get();
+        $products = Product::with('category')->where('is_available', true)->get();
         $categories = Category::orderBy('sort_order')->orderBy('name')->get();
         return view('order.index', compact('products', 'categories'));
     }
@@ -39,7 +39,7 @@ class OrderController extends Controller
 
                 // 1. Cek Stok & Hitung Total
                 foreach ($cartItems as $item) {
-                    $product = Product::with('ingredients')->find($item['id']);
+                    $product = Product::find($item['id']);
 
                     // Cek apakah produk masih tersedia
                     if (!$product || !$product->is_available) {
@@ -47,13 +47,10 @@ class OrderController extends Controller
                         throw new \Exception("Produk " . $productName . " sudah tidak tersedia!");
                     }
 
-                    // Cek stok bahan baku
-                    foreach ($product->ingredients as $ingredient) {
-                        $totalNeeded = $ingredient->pivot->amount_needed * $item['qty'];
-                        if ($ingredient->stock < $totalNeeded) {
-                            $shortage = $totalNeeded - $ingredient->stock;
-                            throw new \Exception("Stok " . $ingredient->name . " tidak cukup untuk membuat " . $item['qty'] . " " . $product->name . ". Kurang " . $shortage . " " . $ingredient->unit . ".");
-                        }
+                    // Cek stok produk
+                    if ($product->stock < $item['qty']) {
+                        $shortage = $item['qty'] - $product->stock;
+                        throw new \Exception("Stok " . $product->name . " tidak cukup. Kurang " . $shortage . " pcs.");
                     }
                     $totalPrice += $product->price * $item['qty'];
                 }
@@ -83,9 +80,8 @@ class OrderController extends Controller
                         'price'      => $product->price
                     ]);
 
-                    foreach ($product->ingredients as $ingredient) {
-                        $ingredient->decrement('stock', $ingredient->pivot->amount_needed * $item['qty']);
-                    }
+                    // Kurangi stok produk
+                    $product->decrement('stock', $item['qty']);
                 }
 
                 return $newOrder;

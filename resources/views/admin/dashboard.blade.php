@@ -61,12 +61,12 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Stok Menipis</p>
-                        <p class="text-4xl font-black {{ $lowStockIngredients->count() > 0 ? 'text-red-600' : 'text-gray-900' }} mt-2">
-                            {{ $lowStockIngredients->count() }}
+                        <p class="text-4xl font-black {{ $lowStockProducts->count() > 0 ? 'text-red-600' : 'text-gray-900' }} mt-2">
+                            {{ $lowStockProducts->count() }}
                         </p>
                         <p class="text-gray-400 text-sm mt-1">Perlu restock</p>
                     </div>
-                    <div class="w-14 h-14 {{ $lowStockIngredients->count() > 0 ? 'bg-red-50' : 'bg-gray-50' }} rounded-2xl flex items-center justify-center">
+                    <div class="w-14 h-14 {{ $lowStockProducts->count() > 0 ? 'bg-red-50' : 'bg-gray-50' }} rounded-2xl flex items-center justify-center">
                         <span class="text-3xl">⚠️</span>
                     </div>
                 </div>
@@ -247,7 +247,7 @@
     </div>
 
     {{-- STOK MENIPIS WARNING --}}
-    @if($lowStockIngredients->count() > 0)
+    @if($lowStockProducts->count() > 0)
         <div class="bg-red-50 rounded-2xl border border-red-200 overflow-hidden">
             <div class="px-6 py-4 border-b border-red-200 bg-red-100">
                 <h2 class="text-lg font-bold text-red-800 flex items-center gap-2">
@@ -261,14 +261,13 @@
             </div>
             <div class="p-4">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                    @foreach($lowStockIngredients as $ing)
+                    @foreach($lowStockProducts as $prod)
                         <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-red-200">
                             <div>
-                                <p class="font-bold text-gray-800">{{ $ing->name }}</p>
-                                <p class="text-sm text-red-600 font-semibold">Sisa: {{ number_format($ing->stock) }}
-                                    {{ $ing->unit }}</p>
+                                <p class="font-bold text-gray-800">{{ $prod->name }}</p>
+                                <p class="text-sm text-red-600 font-semibold">Sisa: {{ $prod->stock }} pcs</p>
                             </div>
-                            <a href="{{ route('admin.ingredients.edit', $ing->id) }}"
+                            <a href="{{ route('admin.products.edit', $prod->id) }}"
                                 class="bg-red-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-red-700">
                                 + Stok
                             </a>

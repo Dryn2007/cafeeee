@@ -3,7 +3,6 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\AdminController;
-use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\AdminProductController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ExpenseController;
@@ -42,13 +41,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     // Dashboard Admin: http://127.0.0.1:8000/admin/dashboard
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
-
-    // Nanti disini tempat route Manage Stok, Manage Menu, Laporan, dll.
-    Route::get('/stok', function () {
-        return "Halaman Stok";
-    })->name('stok');
-
-    Route::resource('ingredients', IngredientController::class);
 
     // Produk
     Route::get('/products', [AdminProductController::class, 'index'])->name('products.index');

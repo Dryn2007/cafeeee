@@ -5,15 +5,15 @@
     {{-- HEADER HALAMAN --}}
     <div class="flex justify-between items-end mb-8">
         <div>
-            <h1 class="text-3xl font-black text-gray-800">☕ Daftar Menu & Resep</h1>
-            <p class="text-gray-500 mt-1">Kelola harga jual dan komposisi bahan baku produk.</p>
+            <h1 class="text-3xl font-black text-gray-800">☕ Daftar Produk</h1>
+            <p class="text-gray-500 mt-1">Kelola produk dan stok.</p>
         </div>
         <a href="{{ route('admin.products.create') }}"
             class="bg-amber-600 text-white px-5 py-2.5 rounded-xl font-bold shadow-lg shadow-amber-600/30 hover:bg-amber-700 hover:scale-105 transition transform flex items-center gap-2">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
             </svg>
-            Buat Menu Baru
+            Tambah Produk
         </a>
     </div>
 
@@ -78,10 +78,15 @@
                             </div>
                         @endif
 
-                        {{-- Badge Harga --}}
-                        <div
-                            class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-black text-amber-600 shadow-sm border border-amber-100">
-                            Rp {{ number_format($product->price, 0, ',', '.') }}
+                        {{-- Badge Harga & Stok --}}
+                        <div class="absolute top-3 right-3 flex gap-2">
+                            <div
+                                class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-black text-amber-600 shadow-sm border border-amber-100">
+                                Rp {{ number_format($product->price, 0, ',', '.') }}
+                            </div>
+                            <div class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-bold {{ $product->stock > 0 ? 'text-green-600 border border-green-100' : 'text-red-600 border border-red-100' }} shadow-sm">
+                                {{ $product->stock }} pcs
+                            </div>
                         </div>
                     </div>
 
@@ -103,25 +108,12 @@
 
                         {{-- List Resep --}}
                         <div class="mt-4 bg-gray-50 rounded-lg p-3 border border-gray-100 flex-1">
-                            <p
-                                class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-1">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z">
-                                    </path>
-                                </svg>
-                                Komposisi Resep
+                            <p class="text-sm font-bold text-gray-700 mb-2">
+                                Harga: <span class="text-amber-600">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
                             </p>
-                            <ul class="space-y-1.5">
-                                @foreach($product->ingredients as $ing)
-                                    <li
-                                        class="flex justify-between text-xs text-gray-600 border-b border-gray-200 border-dashed pb-1 last:border-0 last:pb-0">
-                                        <span>{{ $ing->name }}</span>
-                                        <span class="font-mono font-bold text-gray-800">{{ $ing->pivot->amount_needed }}
-                                            {{ $ing->unit }}</span>
-                                    </li>
-                                @endforeach
-                            </ul>
+                            <p class="text-sm text-gray-600">
+                                Stok: <span class="font-bold {{ $product->stock > 0 ? 'text-green-600' : 'text-red-600' }}">{{ $product->stock }} pcs</span>
+                            </p>
                         </div>
                     </div>
 
