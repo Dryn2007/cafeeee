@@ -44,7 +44,8 @@
                 </div>
             </div>
 
-            <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl shadow-lg shadow-green-200 p-6 text-white">
+            <div
+                class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl shadow-lg shadow-green-200 p-6 text-white">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-sm font-semibold text-green-100 uppercase tracking-wider">Omset Hari Ini</p>
@@ -61,12 +62,14 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Stok Menipis</p>
-                        <p class="text-4xl font-black {{ $lowStockProducts->count() > 0 ? 'text-red-600' : 'text-gray-900' }} mt-2">
+                        <p
+                            class="text-4xl font-black {{ $lowStockProducts->count() > 0 ? 'text-red-600' : 'text-gray-900' }} mt-2">
                             {{ $lowStockProducts->count() }}
                         </p>
                         <p class="text-gray-400 text-sm mt-1">Perlu restock</p>
                     </div>
-                    <div class="w-14 h-14 {{ $lowStockProducts->count() > 0 ? 'bg-red-50' : 'bg-gray-50' }} rounded-2xl flex items-center justify-center">
+                    <div
+                        class="w-14 h-14 {{ $lowStockProducts->count() > 0 ? 'bg-red-50' : 'bg-gray-50' }} rounded-2xl flex items-center justify-center">
                         <span class="text-3xl">⚠️</span>
                     </div>
                 </div>
@@ -75,10 +78,12 @@
 
         {{-- MONTHLY STATS --}}
         <div x-show="activeTab === 'monthly'" x-transition class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl shadow-lg shadow-purple-200 p-6 text-white">
+            <div
+                class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl shadow-lg shadow-purple-200 p-6 text-white">
                 <div class="flex items-center justify-between">
                     <div>
-                        <p class="text-sm font-semibold text-purple-100 uppercase tracking-wider">Total Pesanan Bulan Ini</p>
+                        <p class="text-sm font-semibold text-purple-100 uppercase tracking-wider">Total Pesanan Bulan Ini
+                        </p>
                         <p class="text-4xl font-black mt-2">{{ $monthOrders }}</p>
                         <p class="text-purple-200 text-sm mt-1">{{ now()->translatedFormat('F Y') }}</p>
                     </div>
@@ -88,7 +93,8 @@
                 </div>
             </div>
 
-            <div class="bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl shadow-lg shadow-indigo-200 p-6 text-white">
+            <div
+                class="bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl shadow-lg shadow-indigo-200 p-6 text-white">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-sm font-semibold text-indigo-100 uppercase tracking-wider">Omset Bulan Ini</p>
@@ -104,10 +110,12 @@
 
         {{-- YEARLY STATS --}}
         <div x-show="activeTab === 'yearly'" x-transition class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl shadow-lg shadow-orange-200 p-6 text-white">
+            <div
+                class="bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl shadow-lg shadow-orange-200 p-6 text-white">
                 <div class="flex items-center justify-between">
                     <div>
-                        <p class="text-sm font-semibold text-orange-100 uppercase tracking-wider">Total Pesanan Tahun Ini</p>
+                        <p class="text-sm font-semibold text-orange-100 uppercase tracking-wider">Total Pesanan Tahun Ini
+                        </p>
                         <p class="text-4xl font-black mt-2">{{ $yearOrders }}</p>
                         <p class="text-orange-200 text-sm mt-1">Tahun {{ now()->year }}</p>
                     </div>
@@ -144,8 +152,7 @@
                 <div class="flex-1 flex flex-col items-center gap-2">
                     <div class="w-full bg-gray-100 rounded-t-lg relative flex items-end justify-center" style="height: 160px;">
                         <div class="w-full bg-gradient-to-t from-amber-500 to-amber-400 rounded-t-lg transition-all duration-500 hover:from-amber-600 hover:to-amber-500"
-                            style="height: {{ $height }}%;"
-                            title="Rp {{ number_format($data['total'], 0, ',', '.') }}">
+                            style="height: {{ $height }}%;" title="Rp {{ number_format($data['total'], 0, ',', '.') }}">
                         </div>
                     </div>
                     <span class="text-xs font-bold text-gray-500">{{ $data['date'] }}</span>
@@ -205,7 +212,8 @@
                                     </div>
                                 </td>
                                 <td class="px-6 py-4">
-                                    <span class="font-bold text-gray-900">Rp {{ number_format($order->total_price, 0, ',', '.') }}</span>
+                                    <span class="font-bold text-gray-900">Rp
+                                        {{ number_format($order->total_price, 0, ',', '.') }}</span>
                                 </td>
                                 <td class="px-6 py-4">
                                     <span class="bg-blue-50 text-blue-700 px-2 py-1 rounded text-xs font-bold uppercase">

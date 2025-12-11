@@ -84,7 +84,8 @@
                                 class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-black text-amber-600 shadow-sm border border-amber-100">
                                 Rp {{ number_format($product->price, 0, ',', '.') }}
                             </div>
-                            <div class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-bold {{ $product->stock > 0 ? 'text-green-600 border border-green-100' : 'text-red-600 border border-red-100' }} shadow-sm">
+                            <div
+                                class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-bold {{ $product->stock > 0 ? 'text-green-600 border border-green-100' : 'text-red-600 border border-red-100' }} shadow-sm">
                                 {{ $product->stock }} pcs
                             </div>
                         </div>
@@ -112,7 +113,9 @@
                                 Harga: <span class="text-amber-600">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
                             </p>
                             <p class="text-sm text-gray-600">
-                                Stok: <span class="font-bold {{ $product->stock > 0 ? 'text-green-600' : 'text-red-600' }}">{{ $product->stock }} pcs</span>
+                                Stok: <span
+                                    class="font-bold {{ $product->stock > 0 ? 'text-green-600' : 'text-red-600' }}">{{ $product->stock }}
+                                    pcs</span>
                             </p>
                         </div>
                     </div>

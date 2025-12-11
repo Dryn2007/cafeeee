@@ -28,8 +28,7 @@
     @endif
 
     {{-- FORM INPUT --}}
-    <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data"
-        class="max-w-2xl">
+    <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data" class="max-w-2xl">
         @csrf
 
         <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 space-y-6">
